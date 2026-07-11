@@ -113,7 +113,7 @@ function sendDailyDigest() {
     return;
   }
 
-  const subject = "[뉴스 헤드라인] " + result.model.dateLabel + " 주요 매체 속보";
+  const subject = "[뉴스 헤드라인] " + result.model.dateLabel + " 주요 매체 톱뉴스";
   MailApp.sendEmail({
     to: NEWS_DIGEST_CONFIG.recipients.join(","),
     subject: subject,
@@ -126,7 +126,7 @@ function sendDailyDigest() {
 function sendTestDigest() {
   const result = collectDigest(new Date());
   const model = result.model;
-  const subject = "[뉴스 헤드라인 TEST] " + model.dateLabel + " 주요 매체 속보";
+  const subject = "[뉴스 헤드라인 TEST] " + model.dateLabel + " 주요 매체 톱뉴스";
   MailApp.sendEmail({
     to: NEWS_DIGEST_CONFIG.recipients.join(","),
     subject: subject,

@@ -17,7 +17,10 @@ test("Apps Script runtime exposes expected entrypoints and config", () => {
     "function deleteProjectTriggers(",
     "function collectDigest(",
     "function parseFeedXml(",
+    "주요 매체 톱뉴스",
   ].forEach((needle) => assert.ok(code.includes(needle), needle));
+
+  assert.ok(!code.includes("주요 매체 속보"), "subject should use 톱뉴스, not 속보");
 
   [
     "Chosun Ilbo",

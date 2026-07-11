@@ -348,7 +348,7 @@ var NewsDigestCore = (function () {
       "</p>" +
       "<h2>오늘의 공통 의제</h2>" +
       renderAgendaHtml(model.agenda) +
-      "<h2>매체별 헤드라인</h2>" +
+      "<h2>매체별 톱 헤드라인</h2>" +
       groupHtml +
       "<h2>수집 실패/주의</h2>" +
       failureHtml +
@@ -373,7 +373,7 @@ var NewsDigestCore = (function () {
       lines.push("- 반복되는 의제가 없습니다.");
     }
 
-    lines.push("", "매체별 헤드라인");
+    lines.push("", "매체별 톱 헤드라인");
     groupByOutletGroup(model.items).forEach(function (group) {
       lines.push("", "[" + group.groupName + "]");
       group.items.forEach(function (item) {

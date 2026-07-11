@@ -102,11 +102,13 @@ test("builds digest model and renders html and text", () => {
 
   assert.match(html, /뉴스 헤드라인/);
   assert.match(html, /오늘의 공통 의제/);
+  assert.match(html, /매체별 톱 헤드라인/);
   assert.match(html, /KBS News/);
   assert.match(html, /https:\/\/example\.com\/chip/);
   assert.doesNotMatch(html, /<script/);
 
   assert.match(text, /뉴스 헤드라인/);
+  assert.match(text, /매체별 톱 헤드라인/);
   assert.match(text, /AI 관련 반도체 투자/);
   assert.match(text, /수집 실패/);
 });
