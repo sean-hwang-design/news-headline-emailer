@@ -37,3 +37,21 @@ test("Apps Script runtime exposes expected entrypoints and config", () => {
     "Reuters",
   ].forEach((outlet) => assert.ok(code.includes(outlet), outlet));
 });
+
+test("README documents setup and verification commands", () => {
+  const readmePath = path.join(__dirname, "..", "README.md");
+  const readme = fs.readFileSync(readmePath, "utf8");
+
+  [
+    "Google Apps Script",
+    "NewsDigestCore.gs",
+    "Code.gs",
+    "NEWS_DIGEST_CONFIG",
+    "sendTestDigest",
+    "previewDigest",
+    "installWeekdayMorningTriggers",
+    "manualHolidayDates",
+    "holidayCalendarId",
+    "npm test",
+  ].forEach((needle) => assert.ok(readme.includes(needle), needle));
+});
