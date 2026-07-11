@@ -116,6 +116,10 @@ var NewsDigestCore = (function () {
     var raw = String(url || "").trim();
     if (!raw) return "";
 
+    if (!/^https?:\/\//i.test(raw)) {
+      return "";
+    }
+
     var hashIndex = raw.indexOf("#");
     if (hashIndex !== -1) {
       raw = raw.slice(0, hashIndex);
@@ -140,6 +144,19 @@ var NewsDigestCore = (function () {
     });
 
     return kept.length ? base + "?" + kept.join("&") : base;
+  }
+
+  function renderLinkedTitle(item) {
+    if (!item.link) {
+      return escapeHtml(item.title);
+    }
+    return (
+      '<a href="' +
+      escapeHtml(item.link) +
+      '">' +
+      escapeHtml(item.title) +
+      "</a>"
+    );
   }
 
   function normalizeTitle(title) {
@@ -289,11 +306,8 @@ var NewsDigestCore = (function () {
             return (
               '<li style="margin:0 0 12px 0;"><strong>' +
               escapeHtml(item.outletName) +
-              '</strong>: <a href="' +
-              escapeHtml(item.link) +
-              '">' +
-              escapeHtml(item.title) +
-              "</a>" +
+              "</strong>: " +
+              renderLinkedTitle(item) +
               description +
               "</li>"
             );

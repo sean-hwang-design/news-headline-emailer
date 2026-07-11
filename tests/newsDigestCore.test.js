@@ -124,3 +124,37 @@ test("renders a visible failure notice when all outlets fail", () => {
   assert.match(notice.htmlBody, /Chosun Ilbo/);
   assert.match(notice.textBody, /invalid XML/);
 });
+
+test("does not render unsafe feed links as clickable hrefs", () => {
+  const model = NewsDigestCore.buildDigestModel({
+    now: new Date("2026-07-13T07:30:00+09:00"),
+    items: [
+      {
+        outletId: "bad",
+        outletName: "Bad Feed",
+        outletGroup: "Untrusted",
+        title: "Unsafe link headline",
+        link: "javascript:alert(1)",
+        publishedAt: "",
+        description: "",
+      },
+      {
+        outletId: "also-bad",
+        outletName: "Data Feed",
+        outletGroup: "Untrusted",
+        title: "Data link headline",
+        link: "data:text/html,<script>alert(1)</script>",
+        publishedAt: "",
+        description: "",
+      },
+    ],
+    failures: [],
+  });
+
+  const html = NewsDigestCore.renderHtmlDigest(model);
+
+  assert.doesNotMatch(html, /href="javascript:/i);
+  assert.doesNotMatch(html, /href="data:/i);
+  assert.doesNotMatch(html, /javascript:alert/);
+  assert.doesNotMatch(html, /data:text\/html/);
+});
