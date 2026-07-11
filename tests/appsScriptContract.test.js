@@ -55,3 +55,10 @@ test("README documents setup and verification commands", () => {
     "npm test",
   ].forEach((needle) => assert.ok(readme.includes(needle), needle));
 });
+
+test("calendar holiday check only treats all-day events as holidays", () => {
+  const code = fs.readFileSync(codePath, "utf8");
+
+  assert.ok(code.includes(".some(function (event)"), "holiday check should inspect events");
+  assert.ok(code.includes("event.isAllDayEvent()"), "holiday check should require all-day events");
+});

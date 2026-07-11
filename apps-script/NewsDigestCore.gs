@@ -187,14 +187,16 @@ var NewsDigestCore = (function () {
       var normalized = canonicalItem(item);
       var titleKey = normalizeTitle(normalized.title);
       var urlKey = normalized.link;
-      var key = titleKey || urlKey;
+      var outletKey = normalized.outletId || normalized.outletName || "unknown";
+      var key = outletKey + "::" + (titleKey || urlKey);
+      var outletUrlKey = urlKey ? outletKey + "::" + urlKey : "";
 
       if (!key || seen[key]) return;
-      if (urlKey && seen[urlKey]) return;
+      if (outletUrlKey && seen[outletUrlKey]) return;
 
       seen[key] = true;
-      if (urlKey) {
-        seen[urlKey] = true;
+      if (outletUrlKey) {
+        seen[outletUrlKey] = true;
       }
       output.push(normalized);
     });

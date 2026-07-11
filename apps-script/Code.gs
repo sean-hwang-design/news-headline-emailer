@@ -208,7 +208,9 @@ function isCalendarHoliday(date) {
   if (!NEWS_DIGEST_CONFIG.holidayCalendarId) return false;
   const calendar = CalendarApp.getCalendarById(NEWS_DIGEST_CONFIG.holidayCalendarId);
   if (!calendar) return false;
-  return calendar.getEventsForDay(date).length > 0;
+  return calendar.getEventsForDay(date).some(function (event) {
+    return event.isAllDayEvent();
+  });
 }
 
 function fetchFeed(outlet) {

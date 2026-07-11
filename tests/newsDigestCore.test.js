@@ -73,11 +73,28 @@ test("skips weekends and configured holidays", () => {
   assert.equal(NewsDigestCore.shouldSkipDate(normalWeekday).reason, "");
 });
 
-test("deduplicates repeated titles and tracking URLs", () => {
+test("deduplicates repeated titles only within the same outlet", () => {
   const deduped = NewsDigestCore.dedupeItems(sampleItems());
-  assert.equal(deduped.length, 2);
+  assert.equal(deduped.length, 3);
   assert.equal(deduped[0].title, "AI 관련 반도체 투자, 정부 지원 발표");
-  assert.equal(deduped[1].title, "노동시간 개편 논의의 쟁점");
+  assert.equal(deduped[1].title, "AI 관련 반도체 투자, 정부 지원 발표");
+  assert.equal(deduped[2].title, "노동시간 개편 논의의 쟁점");
+});
+
+test("deduplicates repeated titles and tracking URLs from one outlet", () => {
+  const duplicated = [
+    sampleItems()[0],
+    {
+      ...sampleItems()[0],
+      link: "https://example.com/chip?utm_source=rss",
+      description: "same outlet duplicate",
+    },
+  ];
+
+  const deduped = NewsDigestCore.dedupeItems(duplicated);
+
+  assert.equal(deduped.length, 1);
+  assert.equal(deduped[0].outletName, "Chosun Ilbo");
 });
 
 test("extracts common agenda terms from titles", () => {
@@ -94,8 +111,9 @@ test("builds digest model and renders html and text", () => {
   });
 
   assert.equal(model.dateLabel, "2026-07-13");
-  assert.equal(model.items.length, 2);
+  assert.equal(model.items.length, 3);
   assert.equal(model.failures.length, 1);
+  assert.ok(model.agenda.some((term) => term.term === "AI" && term.count === 2));
 
   const html = NewsDigestCore.renderHtmlDigest(model);
   const text = NewsDigestCore.renderTextDigest(model);
